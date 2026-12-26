@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إذا خلوت: القراءة والاستماع</title>
+<meta name="claude:search" content="قارئ كتاب «إذا خلوت» مع خيار الاستماع. يعرض نص الكتاب فصلًا فصلًا مع فهرس جانبي، وزر تشغيل يقرأ الفصل بصوت مسموع ويظلّل الفقرة الجارية، مع التحكم في السرعة والإيقاف. كتاب مسموع عربي في المتصفح.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* ورق رملي للقراءة الطويلة، شريط تشغيل كحلي ثابت أسفل الصفحة، فهرس جانبي */
+  --paper:#f7efdc; --card:#fffaf0; --ink:#2a2338; --mute:#6f6780; --night:#171a33; --ember:#e7a03a; --oasis:#1f8a7a; --line:#e3cf9f;
+  --display:"Reem Kufi","Tajawal",sans-serif; --body:"Tajawal","Segoe UI",Tahoma,sans-serif; --scripture:"Amiri","Traditional Arabic",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box} html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:2}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.4}
+button{font-family:var(--display);cursor:pointer} button:focus-visible,a:focus-visible{outline:3px solid var(--oasis);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:#f5ead0;display:flex;gap:12px;align-items:center;padding:10px 16px}
+.top a{color:#f5ead0;text-decoration:none;font-family:var(--display)} .top .sp{flex:1}
+.top button{background:none;border:1px solid #4a4f7a;color:#f5ead0;border-radius:8px;padding:4px 12px;font-size:16px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100% - 52px)}
+nav{border-inline-end:1px solid var(--line);padding:14px 10px 120px;overflow:auto;position:sticky;top:52px;height:calc(100vh - 52px);background:#f3e8cd}
+nav .pt{font-family:var(--display);color:#8a5a12;margin:14px 8px 4px;font-size:15px}
+nav button{display:block;width:100%;text-align:start;background:none;border:0;padding:6px 10px;border-radius:8px;font-size:16px;color:var(--ink);font-family:var(--body)}
+nav button:hover{background:#eadbb5} nav button.on{background:var(--night);color:#f5ead0}
+main{padding:26px 20px 150px} article{max-width:68ch;margin:0 auto}
+@media (max-width:820px){.layout{grid-template-columns:1fr} nav{display:none;position:fixed;inset:52px 0 0 0;height:auto;z-index:4} nav.open{display:block}}
+@media (min-width:821px){#menu{display:none}}
+.part{font-family:var(--display);color:#8a5a12;font-size:16px} article h1{font-size:34px;margin:.1em 0 .5em}
+article h3{font-size:22px;margin:1.6em 0 .3em;color:#8a5a12}
+.blk{border-radius:10px;padding:2px 8px;margin:.5em -8px;cursor:pointer;transition:background .2s}
+.blk:hover{background:#f1e4c4} .blk.now{background:#ffe9b3;box-shadow:inset 4px 0 0 var(--ember)}
+.aya{font-family:var(--scripture);font-size:26px;color:#145f55;text-align:center;line-height:2.1}
+.q{background:var(--card);border-inline-start:4px solid #3b6fb5;padding:10px 16px;font-family:var(--scripture);font-size:23px}
+.box{background:var(--card);border-inline-start:5px solid var(--ember);padding:10px 16px}
+.box b.k,.sum b.k{font-family:var(--display);font-size:14px;background:var(--ember);color:#1c1405;border-radius:999px;padding:0 10px;margin-inline-end:8px}
+.src{display:block;font-family:var(--body);font-size:14px;color:var(--mute);margin-top:4px}
+.poem{font-family:var(--scripture);font-size:23px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.poem div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
+.big{font-family:var(--display);font-size:26px;text-align:center;color:#8a5a12}
+.cards{display:grid;gap:8px} .cards div{background:var(--card);border-radius:10px;padding:8px 14px;border-inline-start:5px solid var(--c)} .cards b{font-family:var(--display)}
+.sum{background:#eaf4ef;border-radius:12px;padding:12px 18px} .sum ul{margin:.3em 0;padding-inline-start:1.2em}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card)} th,td{border:1px solid var(--line);padding:6px 10px;text-align:start;vertical-align:top} th{background:var(--night);color:#f5ead0;font-family:var(--display)}
+.tw{overflow-x:auto}
+.nextprev{display:flex;justify-content:space-between;gap:12px;margin-top:2.4em}
+.nextprev button{background:var(--night);color:#f5ead0;border:0;border-radius:999px;padding:8px 20px;font-size:16px}
+.player{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--night);color:#f5ead0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.player button{background:var(--ember);color:#1c1405;border:0;border-radius:999px;padding:7px 18px;font-size:16px}
+.player button.alt{background:none;color:#f5ead0;border:1px solid #4a4f7a}
+.player label{font-size:15px;display:flex;gap:6px;align-items:center} .player select{font-family:var(--body);font-size:15px;border-radius:8px;padding:3px 6px}
+#status{font-size:15px;color:#e3cf9f;flex:1;min-width:200px}
+</style>
+</head>
+<body>
+<div class="top">
+  <button id="menu" type="button" aria-controls="toc">الفهرس</button>
+  <a href="index.html">إذا خلوت</a><span class="sp"></span>
+  <a href="index.html">عن الكتاب</a>
+</div>
+<div class="layout">
+  <nav id="toc" aria-label="فهرس الكتاب"></nav>
+  <main><article id="page" aria-live="off"><p>جارٍ فتح الكتاب...</p></article></main>
+</div>
+<div class="player" id="listen">
+  <button id="play" type="button">استمع إلى هذا الفصل</button>
+  <button id="stop" type="button" class="alt">إيقاف</button>
+  <label>السرعة
+    <select id="rate"><option value="0.8">هادئة</option><option value="1" selected>معتدلة</option><option value="1.2">سريعة</option></select>
+  </label>
+  <span id="status" role="status">اضغط على أي فقرة لتبدأ القراءة منها.</span>
+</div>
+
+<script>
+/* تسجيلات قارئ بشري (اختياري): ضع ملف كل فصل في مجلد audio ثم اذكره هنا برقم الفصل، مثل {0:'audio/00.mp3'}.
+   إذا وُجد تسجيل للفصل شُغّل هو، وإلا قُرئ النص بصوت الجهاز. */
+const RECORDED = {};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const plain=s=>String(s).replace(/\*\*/g,'');
+let CH=[],cur=0,blocks=[],playing=false,idx=0,token=0,tts=null,audio=null;
+const $=id=>document.getElementById(id), status=t=>$('status').textContent=t;
+
+fetch('book.json').then(r=>r.json()).then(B=>{
+  let part='';
+  for(const b of B){
+    if(b[0]==='part'){part=b[1]+': '+b[2];CH.push({part,title:b[2],tag:b[1],items:[['p',b[4]]],isPart:true});continue}
+    if(b[0]==='h'){CH.push({part,title:b[1],tag:b[3]||'',items:[]});continue}
+    if(!CH.length)CH.push({part:'',title:'إذا خلوت',tag:'',items:[]});
+    if(['space','legend'].includes(b[0]))continue;
+    CH[CH.length-1].items.push(b);
+  }
+  buildToc(); const h=parseInt((location.hash.match(/^#c(\d+)$/)||[])[1]); let saved=0;
+  try{saved=parseInt(localStorage.getItem('khalwa-ch'))||0}catch(e){}
+  show(Number.isInteger(h)?h:saved,false);
+}).catch(()=>{$('page').innerHTML='<p>تعذّر فتح نص الكتاب. تأكد أن ملف book.json بجوار هذه الصفحة.</p>'});
+
+function buildToc(){const nav=$('toc');let last=null;
+  CH.forEach((c,i)=>{if(c.part!==last&&c.part){const d=document.createElement('div');d.className='pt';d.textContent=c.part;nav.appendChild(d);last=c.part}
+    if(c.isPart)return; const b=document.createElement('button');b.type='button';b.textContent=c.title;b.dataset.i=i;b.onclick=()=>{show(i,true);nav.classList.remove('open')};nav.appendChild(b)});
+}
+function show(i,scroll){stopAll(); cur=Math.max(0,Math.min(CH.length-1,i)); if(CH[cur].isPart&&cur<CH.length-1)cur++;
+  const c=CH[cur],out=[]; blocks=[];
+  const add=(html,say,cls='')=>{const n=blocks.length;blocks.push(say);out.push(`<div class="blk ${cls}" data-n="${n}">${html}</div>`)};
+  out.push(`<div class="part">${esc(c.part)}${c.tag?' · '+esc(c.tag):''}</div><h1>${esc(c.title)}</h1>`); blocks.push(c.title); out[0]=`<div class="blk" data-n="0">${out[0]}</div>`;
+  for(const b of c.items){const k=b[0];
+    if(k==='p')add(`<p>${inl(b[1])}</p>`,plain(b[1]));
+    else if(k==='sub')add(`<h3>${esc(b[1])}</h3>`,b[1]);
+    else if(k==='aya')add(`${esc(b[1])}<span class="src">${esc(b[2]||'')}</span>`,plain(b[1]).replace(/[﴿﴾]/g,''),'aya');
+    else if(k==='q')add(`${inl(b[1])}${b[2]?`<span class="src">${esc(b[2])}</span>`:''}`,plain(b[1]),'q');
+    else if(k==='box')add(`<b class="k">${esc(b[1])}</b>${inl(b[2])}${b[3]?`<span class="src">${esc(b[3])}</span>`:''}`,plain(b[2]),'box');
+    else if(k==='poem')add(b[1].map(l=>`<div><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('')+(b[2]?`<span class="src">${esc(b[2])}</span>`:''),b[1].map(l=>l[0]+'، '+l[1]).join('. '),'poem');
+    else if(k==='big')add(esc(b[1]),b[1],'big');
+    else if(k==='cards')add(`<div class="cards">${b[1].map(x=>`<div style="--c:${esc(x[3])}"><b>${esc(x[0])} · ${esc(x[1])}</b><br>${inl(x[2])}</div>`).join('')}</div>`,b[1].map(x=>x[1]+'. '+plain(x[2])).join(' '));
+    else if(k==='sum')add(`<b class="k">ما نخرج به</b><ul>${b[1].map(x=>`<li>${inl(x)}</li>`).join('')}</ul>`,'ما نخرج به. '+b[1].map(plain).join(' '),'sum');
+    else if(k==='table')out.push(`<div class="tw"><table><tr>${b[1].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${b[2].map(r=>`<tr>${r.map(x=>`<td>${inl(x)}</td>`).join('')}</tr>`).join('')}</table></div>`);
+    else if(k==='src')out.push(`<ul>${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
+  }
+  out.push(`<div class="nextprev"><button type="button" id="prev">الفصل السابق</button><button type="button" id="next">الفصل التالي</button></div>`);
+  $('page').innerHTML=out.join('');
+  $('prev').onclick=()=>{let j=cur-1;while(j>0&&CH[j].isPart)j--;show(j,true)}; $('next').onclick=()=>show(cur+1,true);
+  document.querySelectorAll('#toc button').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+  document.querySelectorAll('.blk').forEach(el=>el.addEventListener('click',()=>startAt(+el.dataset.n)));
+  try{localStorage.setItem('khalwa-ch',cur)}catch(e){}
+  history.replaceState(null,'','#c'+cur); if(scroll)scrollTo({top:0});
+  status(RECORDED[cur]?'لهذا الفصل تسجيل بصوت قارئ.':'اضغط على أي فقرة لتبدأ القراءة منها.');
+}
+$('menu').onclick=()=>$('toc').classList.toggle('open');
+
+/* ---------- الاستماع ---------- */
+if(window.claude&&claude.use){claude.use('tts').then(t=>{tts=t}).catch(()=>{})}
+function arVoice(){const v=(speechSynthesis.getVoices()||[]);return v.find(x=>/^ar/i.test(x.lang)&&/natural|neural|online/i.test(x.name))||v.find(x=>/^ar/i.test(x.lang))||null}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>{}}
+function mark(n){document.querySelectorAll('.blk.now').forEach(e=>e.classList.remove('now'));const el=document.querySelector(`.blk[data-n="${n}"]`);if(el){el.classList.add('now');el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function chunks(t){const parts=t.split(/(?<=[.؟!؛:])\s+/),out=[];let buf='';for(const p of parts){if((buf+' '+p).length>170&&buf){out.push(buf);buf=p}else buf=buf?buf+' '+p:p}if(buf)out.push(buf);return out}
+function stopAll(){token++;playing=false;try{speechSynthesis.cancel()}catch(e){} if(tts)try{tts.stop()}catch(e){} if(audio){audio.pause();audio=null} $('play').textContent='استمع إلى هذا الفصل';document.querySelectorAll('.blk.now').forEach(e=>e.classList.remove('now'))}
+async function startAt(n){stopAll();const my=++token;playing=true;$('play').textContent='إيقاف مؤقت';
+  if(RECORDED[cur]){audio=new Audio(RECORDED[cur]);audio.playbackRate=+$('rate').value;audio.onended=()=>stopAll();try{await audio.play();status('تسجيل القارئ.')}catch(e){status('تعذّر تشغيل التسجيل.');stopAll()}return}
+  const rate=+$('rate').value;
+  if(!tts&&!('speechSynthesis' in window)){status('متصفحك لا يدعم القراءة الصوتية.');stopAll();return}
+  if(!tts&&!arVoice()){status('لا يوجد صوت عربي على هذا الجهاز. أضف صوتًا عربيًّا من إعدادات اللغة والنطق ثم أعد المحاولة.')}
+  for(idx=n;idx<blocks.length&&my===token;idx++){mark(idx);status(`يُقرأ: ${idx+1} من ${blocks.length}`);
+    try{ if(tts){await tts.speak(blocks[idx].slice(0,1900),{language:'ar',rate:Math.min(1.5,Math.max(.7,rate))})}
+         else{for(const c of chunks(blocks[idx])){if(my!==token)return;await new Promise((res)=>{const u=new SpeechSynthesisUtterance(c);u.lang='ar-SA';const v=arVoice();if(v)u.voice=v;u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}}
+    }catch(e){ if(my===token){status('توقفت القراءة.');stopAll()} return }
+  }
+  if(my===token){stopAll();status('انتهى الفصل.')}
+}
+$('play').onclick=()=>{ if(!playing){startAt(idx&&idx<blocks.length?idx:0);return}
+  if(audio){audio.paused?audio.play():audio.pause();return}
+  if(tts){stopAll();return}
+  if(speechSynthesis.paused){speechSynthesis.resume();$('play').textContent='إيقاف مؤقت'}else{speechSynthesis.pause();$('play').textContent='متابعة'} };
+$('stop').onclick=()=>{stopAll();idx=0;status('أُوقفت القراءة.')};
+addEventListener('beforeunload',()=>{try{speechSynthesis.cancel()}catch(e){}});
+</script>
+</body>
+</html>

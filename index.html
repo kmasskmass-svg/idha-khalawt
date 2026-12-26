@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إذا خلوت</title>
+<meta name="claude:search" content="نشرة تعريفية بكتاب «إذا خلوت: الخلوة بين أنس الطاعة ووحشة المعصية». تعرض أهم نصوص الكتاب وأبياته ووقفاته في مقاطع متتابعة، وأبوابه الستة، وأزرار قراءته والاستماع إليه وتحميله ونشره. صفحة هبوط عربية بألوان ليل الصحراء.">
+<meta property="og:title" content="إذا خلوت: الخلوة بين أنس الطاعة ووحشة المعصية">
+<meta property="og:description" content="كتاب في الخلوة: طاعتها ومعصيتها، ودواؤها، وسير السلف فيها. اقرأه في خلوتك، ومع أهلك وأولادك وأصحابك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* ليل صحراء: سماء كحلية، رمل، جمرة، واحة. عمود واحد واسع، وكل قسم شريط كامل العرض */
+  --night:#171a33; --night2:#232748; --sand:#f5ead0; --dune:#e3cf9f; --ember:#e7a03a; --oasis:#3fa596; --ink:#2a2338; --mute:#6f6780;
+  --display:"Reem Kufi","Tajawal",sans-serif; --body:"Tajawal","Segoe UI",Tahoma,sans-serif; --scripture:"Amiri","Traditional Arabic",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.9}
+a{color:inherit} .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-family:var(--display);font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)} .btn:focus-visible{outline:3px solid var(--oasis);outline-offset:3px}
+.btn.main{background:var(--ember);color:#1c1405} .btn.ghost{border-color:var(--dune);color:var(--sand)} .btn.dark{background:var(--night);color:var(--sand)}
+@keyframes glow{0%,100%{opacity:.55;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 18px rgba(231,160,58,.55)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(1200px 500px at 50% 115%,#5a3b22 0,#2a2244 45%,var(--night) 75%);color:var(--sand);padding:56px 0 70px;position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:22px;justify-items:start}
+.eyebrow{font-family:var(--display);color:var(--ember);letter-spacing:.5px;font-size:16px}
+.hero h1{font-size:clamp(54px,11vw,112px);line-height:1.1;color:#fff7e2}
+.hero .sub{font-family:var(--scripture);font-size:clamp(22px,3.4vw,32px);color:var(--dune)}
+.hero .aya{font-family:var(--scripture);font-size:clamp(26px,4.6vw,44px);color:#ffe6b0;animation:glow 3.2s ease-in-out infinite;margin:6px 0}
+.hero .aya small{display:block;font-family:var(--body);font-size:15px;color:var(--dune);opacity:.9}
+.hero p{max-width:60ch;margin:0;color:#e9e0cc}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.by{font-size:15px;color:var(--dune)}
+</style>
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">كتاب · ٢٢٧ صفحة · ستة أبواب</div>
+    <h1>إذا خلوت</h1>
+    <div class="sub">الخلوة بين أنس الطاعة ووحشة المعصية</div>
+    <div class="aya">﴿أَلَمْ يَعْلَمْ بِأَنَّ اللَّهَ يَرَى﴾<small>العلق: ١٤</small></div>
+    <p>يُغلق الباب، وينصرف الناس، وتبقى وحدك. في تلك الساعة يُعرف من أنت. هذا كتاب في تلك الساعة: كيف تكون خلوتك طاعة، وكيف تنجو من خلوة المعصية، وكيف عاش السلف خلواتهم.</p>
+    <div class="cta">
+      <a class="btn main" href="read.html">اقرأ الكتاب</a>
+      <a class="btn ghost" href="read.html#listen">استمع إليه</a>
+      <a class="btn ghost" id="pdf" href="idha-khalawt.pdf" download="إذا خلوت.pdf">حمّل PDF</a>
+    </div>
+    <div class="by">إعداد: كليب بن أحمد بن ضيف الله الزهراني، غفر الله له ولوالديه وزوجته وأصلح له في ذريته</div>
+  </div>
+</header>
+
+<style>
+.seq{background:var(--night2);color:var(--sand);padding:54px 0}
+.seq h2{font-size:26px;color:var(--ember);margin-bottom:18px}
+.stage{display:grid;gap:16px}
+.stage.js{min-height:230px;position:relative}
+.stage.js .card{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;pointer-events:none}
+.stage.js .card.on{opacity:1;transform:none;pointer-events:auto}
+.card{border-inline-start:4px solid var(--ember);padding:8px 22px;display:grid;align-content:center;gap:8px}
+.card .t{font-family:var(--scripture);font-size:clamp(24px,4vw,38px);line-height:1.8;color:#fff3d6}
+.card .s{font-size:15px;color:var(--dune)}
+.dots{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.dots button{width:26px;height:6px;border-radius:4px;border:0;background:#4a4f7a;cursor:pointer;padding:0}
+.dots button.on{background:var(--ember)} .dots button:focus-visible{outline:2px solid #fff}
+</style>
+<section class="seq" aria-label="مقاطع من الكتاب">
+  <div class="wrap">
+    <h2>من نصوص الكتاب</h2>
+    <div class="stage" id="stage">
+      <div class="card on"><div class="t">«اتَّقِ أن يكون اللهُ أهونَ الناظرين إليك»</div><div class="s">وهيب بن الورد · حلية الأولياء</div></div>
+      <div class="card"><div class="t">﴿يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ﴾</div><div class="s">غافر: ١٩</div></div>
+      <div class="card"><div class="t">«وَرَجُلٌ ذَكَرَ اللهَ خَالِيًا فَفَاضَتْ عَيْنَاهُ»</div><div class="s">من حديث السبعة الذين يظلّهم الله في ظله · البخاري</div></div>
+      <div class="card"><div class="t">قال له ابن عمر: فتقول لسيدك: أكلها الذئب؟ فولّى الراعي وهو يقول: «أين الله؟»</div><div class="s">قصة الراعي · شعب الإيمان</div></div>
+      <div class="card"><div class="t">«تَرْكُ العملِ من أجل الناس رياء، والعملُ من أجل الناس شرك، والإخلاصُ أن يعافيَك الله عنهما»</div><div class="s">الفضيل بن عياض · شعب الإيمان</div></div>
+      <div class="card"><div class="t">«لا أجدُ في نفسي لأحدٍ من المسلمين غِشًّا، ولا أحسدُ أحدًا على خيرٍ أعطاه الله إياه»</div><div class="s">الرجل الذي بُشّر بالجنة · مسند أحمد</div></div>
+      <div class="card"><div class="t">«اللهُ ناظري، اللهُ شاهدي، اللهُ معي»</div><div class="s">الكلمة التي تربّى عليها سهل التستري طفلًا</div></div>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+.verses{padding:60px 0;background:linear-gradient(#f5ead0,#efdfb9)}
+.verses h2{font-size:26px;margin-bottom:8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.bayt{background:#fffaf0;border:1px solid var(--dune);border-radius:14px;padding:20px 22px;font-family:var(--scripture);font-size:24px;line-height:2;text-align:center}
+.bayt span{display:block} .bayt span:last-of-type{color:#8a5a12}
+.bayt small{display:block;font-family:var(--body);font-size:14px;color:var(--mute);margin-top:6px}
+.bayt .wink{animation:glow 2.8s ease-in-out infinite;color:#b06a08}
+</style>
+<section class="verses">
+  <div class="wrap">
+    <h2>وفيه من الشعر</h2>
+    <p style="margin:0;max-width:60ch">أبيات حفظتها كتب الزهد والعزلة، يوردها الكتاب في مواضعها بمصادرها.</p>
+    <div class="vgrid">
+      <div class="bayt"><span>إذا ما خلوتَ الدهرَ يومًا فلا تقلْ</span><span class="wink">خلوتُ ولكنْ قلْ عليَّ رقيبُ</span><small>مما أنشده الإمام أحمد</small></div>
+      <div class="bayt"><span>الناسُ بحرٌ عميقٌ</span><span class="wink">والبعدُ عنهم سفينهْ</span><small>منصور بن إسماعيل · العزلة للخطابي</small></div>
+      <div class="bayt"><span>من ذا الذي ما ساءَ قطْ</span><span class="wink">ومن له الحسنى فقطْ</span><small>بيت سائر</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.parts{padding:60px 0;background:var(--sand)}
+.parts h2{font-size:26px;margin-bottom:20px}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;counter-reset:p}
+.plist li{list-style:none;background:#fff;border-radius:14px;padding:18px 20px;border-top:5px solid var(--c);counter-increment:p;display:grid;gap:4px}
+.plist li b{font-family:var(--display);font-size:20px}
+.plist li b::before{content:counter(p,arabic-indic) " · ";color:var(--c)}
+.plist li span{font-size:16px;color:#4a4458}
+</style>
+<section class="parts">
+  <div class="wrap">
+    <h2>أبواب الكتاب</h2>
+    <ul class="plist" style="padding:0;margin:0">
+      <li style="--c:#7b4a9e"><b>ميزان الخلوة</b><span>ما الخلوة؟ ومن معك فيها؟ وأيهما أولى: أن تعتزل أم أن تخالط؟ وشروط الخلوة وآدابها.</span></li>
+      <li style="--c:#1f8a7a"><b>خلوات الطاعة</b><span>من غار حراء إلى محاريب الليل: الذكر الخالي، والخبيئة، والأنس بالله، وديوان الوحدة.</span></li>
+      <li style="--c:#b23a48"><b>خلوات المعصية</b><span>حديث جبال تهامة، وذنوب السر، والخلوة بمن لا تحل، وخلوة الصدر، وخلوة هذا الزمان.</span></li>
+      <li style="--c:#c97d06"><b>الدواء</b><span>المراقبة والحياء والخوف، وقصص من ذكر ربه فترك ذنبه، وسبع خطوات عملية تبدأ من باب الغرفة وشاشة الجوال.</span></li>
+      <li style="--c:#3b6fb5"><b>سير السلف</b><span>الصحابة والتابعون والعبّاد والأئمة في خلواتهم، وحين تهبّ الفتن.</span></li>
+      <li style="--c:#8a5a12"><b>بين السر والعلانية</b><span>الحياء من الناس والحياء من الله، وذنب السر وذنب الجهر، وإظهار الطاعة، وإظهار المعصية.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.stops{background:var(--night);color:var(--sand);padding:60px 0}
+.stops h2{font-size:26px;color:var(--ember);margin-bottom:20px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.stop{border:1px solid #3b4070;border-radius:14px;padding:18px 20px;background:#1f2342}
+.stop .k{font-family:var(--display);font-size:14px;color:#1c1405;background:var(--ember);display:inline-block;padding:1px 12px;border-radius:999px;margin-bottom:8px}
+.stop p{margin:0;font-size:18px} .stop:nth-child(odd) p{animation:glow 4s ease-in-out infinite}
+</style>
+<section class="stops">
+  <div class="wrap">
+    <h2>وقفات</h2>
+    <div class="sgrid">
+      <div class="stop"><span class="k">وقفة</span><p>لو متَّ الليلة: هل يفقد أحد شيئًا كنت تصنعه ولا يعلم أنه منك؟</p></div>
+      <div class="stop"><span class="k">وقفة</span><p>تتزيّن للناس في الموضع الذي ينظرون إليه. فبمَ تتزيّن في الموضع الذي ينظر الله إليه؟</p></div>
+      <div class="stop"><span class="k">همسة</span><p>إن كان الله قد سترك إلى اليوم فلا تكن أنت من يهتك الستر.</p></div>
+      <div class="stop"><span class="k">تشجيع</span><p>مات في نصف الطريق ولم يعمل خيرًا قط، فقبضته ملائكة الرحمة. يكفيك أن تكون متجهًا.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.invite{padding:64px 0;background:linear-gradient(#efdfb9,#f5ead0)}
+.invite h2{font-size:clamp(28px,5vw,40px);margin-bottom:10px}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px;padding:0}
+.who li{list-style:none;background:#fff;border:1px solid var(--dune);border-radius:999px;padding:6px 18px;font-family:var(--display)}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#copied{font-size:15px;color:#1f6f63;min-height:1.5em}
+footer{background:var(--night);color:var(--dune);padding:26px 0;font-size:15px;text-align:center}
+</style>
+<section class="invite">
+  <div class="wrap">
+    <h2>اقرأه في خلوتك</h2>
+    <p style="max-width:62ch;margin:0">هذا الكتاب كُتب ليُقرأ حيث يقع موضوعه: في الساعة التي لا يراك فيها أحد. اقرأ منه فصلًا كل ليلة، ثم اقرأه مع من تحب، فإن الخلوة تُصلحها الصحبة.</p>
+    <ul class="who">
+      <li>في خلوتك</li><li>مع أولادك</li><li>مع أهلك</li><li>مع أصحابك</li>
+    </ul>
+    <div class="cta" style="margin-bottom:28px">
+      <a class="btn dark" href="read.html">ابدأ القراءة</a>
+      <a class="btn dark" href="read.html#listen">استمع</a>
+      <a class="btn main" id="pdf2" href="idha-khalawt.pdf" download="إذا خلوت.pdf">حمّل PDF</a>
+    </div>
+    <h3 style="font-size:22px;margin-bottom:6px">انشره، فالدالّ على الخير كفاعله</h3>
+    <p style="margin:0 0 14px;max-width:62ch">أرسله إلى من تظن أنه ينتفع به. ربّ كلمة وصلت في ساعة خلوة فغيّرت صاحبها.</p>
+    <div class="share">
+      <a class="btn dark" id="wa" href="https://wa.me/">واتساب</a>
+      <a class="btn dark" id="tg" href="https://t.me/share/url">تليجرام</a>
+      <a class="btn dark" id="tw" href="https://twitter.com/intent/tweet">إكس</a>
+      <button class="btn main" id="copy" type="button">انسخ الرابط</button>
+    </div>
+    <div id="copied" role="status"></div>
+  </div>
+</section>
+<footer><div class="wrap">إذا خلوت · ١٤٤٨هـ · الكتاب مبذول لمن أراد قراءته ونشره</div></footer>
+
+<script>
+// نجوم الخلفية
+(function(){const c=document.getElementById('sky');if(!c)return;const x=c.getContext('2d');let S=[];
+ function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;S=Array.from({length:Math.round(c.width/9)},()=>({x:Math.random()*c.width,y:Math.random()*c.height*.8,r:Math.random()*1.3+.3,p:Math.random()*6.28}));draw(0)}
+ function draw(t){x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.p));x.fillStyle='#fff3d0';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}}
+ size();addEventListener('resize',size);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}})();
+// تتابع المقاطع
+(function(){const st=document.getElementById('stage'),cards=[...st.children],dots=document.getElementById('dots');let i=0,timer;
+ st.classList.add('js');
+ cards.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{go(k);restart()};dots.appendChild(b)});
+ function fit(){st.style.minHeight=Math.max(...cards.map(c=>c.scrollHeight))+'px'}
+ function go(k){cards[i].classList.remove('on');dots.children[i].classList.remove('on');i=k;cards[i].classList.add('on');dots.children[i].classList.add('on')}
+ function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go((i+1)%cards.length),6500)}
+ go(0);fit();addEventListener('resize',fit);restart()})();
+// النشر
+(function(){const url=location.href.split('#')[0],msg='كتاب «إذا خلوت: الخلوة بين أنس الطاعة ووحشة المعصية». اقرأه في خلوتك ومع أهلك: ';
+ document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg+url);
+ document.getElementById('tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(msg);
+ document.getElementById('tw').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent(url);
+ const out=document.getElementById('copied');
+ document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);out.textContent='نُسخ الرابط.'}catch(e){out.textContent='تعذّر النسخ. الرابط: '+url}});
+ // داخل معاينة Claude لا يعمل التحميل؛ يعمل بعد نشر الموقع
+ if(window.claude||/claude/.test(location.hostname)){for(const id of ['pdf','pdf2']){const a=document.getElementById(id);a.removeAttribute('href');a.removeAttribute('download');a.style.opacity=.6;a.textContent='تحميل PDF (يعمل بعد نشر الموقع)'}}
+})();
+</script>
+</body>
+</html>
